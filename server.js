@@ -1,6 +1,11 @@
 import express from "express";
 import cors from "cors";
+import dotenv from "dotenv";
 import apiRoutes from "./api/v1/notes.js";
+import { connectMongo } from "./config/mongo.js";
+
+//บอกระบบว่าเราจะใช้ .env ต้องเรียกใช้ function ด้านบนสุด
+dotenv.config();
 
 const app = express();
 
@@ -36,6 +41,14 @@ app.use((err, req, res, next) => {
 
 const PORT = 3001;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} ✅ 🙌`);
-});
+(async () => {
+  try {
+    await connectMongo();
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT} ✅ 🙌`);
+    });
+  } catch (err) {
+    console.error("Startup Error:", err);
+    process.exit(1); //best practice เมื่อ error ให้ exit แต่แม้ไม่ใส่โดยส่วนใหญ่ก็จะ exit ให้อัตโนมัติอยู่แล้ว
+  }
+})();

@@ -1,0 +1,25 @@
+### Get all notes
+GET http://localhost:3001/notes
+
+### Create a new note
+POST http://localhost:3001/notes
+Content-Type: application/json
+
+{
+    "title": "Express API Server",
+    "content": "Connecting Express with MongoDB via Mongoose.",
+    "tags": ["js"]
+}
+
+### Update a note
+PUT http://localhost:3001/notes/68ad7ed286ba2c742c917719
+Content-Type: application/json
+
+{
+    "title": "Updated: Express API Server",
+    "content": "Connecting Express with MongoDB via Mongoose.",
+    "tags": ["js"]
+}
+
+### Delete a note
+DELETE http://localhost:3001/notes/68ad7fcd43a0eb49d6dc4253
